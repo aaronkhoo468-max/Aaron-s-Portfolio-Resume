@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aaron — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --border: #e8e5df;
+    --text-primary: #f9f8f6;
+    --text-secondary: #a09e98;
+    --text-muted: #6b6860;
+    --accent: #f9f8f6;
+    --accent-light: #f0ede7;
+    --tag-bg: #eeeae3;
+    --tag-text: #4a4843;
+    --nav-height: 64px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    background: var(--bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6vw;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--text-primary);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* SECTIONS */
+  section {
+    max-width: 100%;
+    padding: 100px 8vw 80px;
+  }
+
+  section:first-of-type { padding-top: calc(var(--nav-height) + 80px); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* HERO */
+  #hero {
+    padding-top: calc(var(--nav-height) + 120px);
+    padding-bottom: 120px;
+  }
+
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+  }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 8vw, 88px);
+    line-height: 1.02;
+    letter-spacing: -2px;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 44px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--text-primary);
+    color: #000000;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.82; }
+
+  .btn-ghost {
+    display: inline-block;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 12px 0;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--text-primary); border-color: var(--text-primary); }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .about-meta { display: flex; flex-direction: column; gap: 24px; }
+
+  .meta-item { border-top: 1px solid var(--border); padding-top: 16px; }
+
+  .meta-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .meta-value {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-primary);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .skill-cell {
+    background: var(--surface);
+    padding: 24px 28px;
+  }
+
+  .skill-category {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .skill-list li {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-primary);
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 40px;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+
+  .exp-period {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    padding-top: 2px;
+  }
+
+  .exp-role {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+  .exp-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* PORTFOLIO */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .project-card:hover {
+    border-color: #ccc8c0;
+    transform: translateY(-2px);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .project-number {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+  }
+
+  .project-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 400;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+
+  .project-link:hover { color: var(--text-primary); border-color: var(--text-primary); }
+
+  /* CONTACT */
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-intro {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+  }
+
+  .contact-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0; }
+
+  .contact-link-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: opacity 0.2s;
+  }
+
+  .contact-link-item:last-child { border-bottom: 1px solid var(--border); }
+
+  .contact-link-item:hover { opacity: 0.6; }
+
+  .contact-link-label { font-size: 15px; font-weight: 400; }
+
+  .contact-link-value { font-size: 14px; color: var(--text-secondary); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 6vw;
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p { font-size: 13px; color: var(--text-muted); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero-name { animation: fadeUp 0.7s 0.1s ease both; }
+  .hero-desc { animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-cta { animation: fadeUp 0.7s 0.3s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 680px) {
+    .about-grid, .projects-grid, .contact-wrapper { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 4px; }
+    .nav-links { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">Aaron.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 40px;">
+    <div>
+      <p class="hero-eyebrow">👋 Hello, I'm</p>
+      <h1 class="hero-name">Aaron<br /><em>Software Engineer</em></h1>
+      <p class="hero-desc">A brief tagline about what you do...</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View my work</a>
+        <a href="#contact" class="btn-ghost">Get in touch →</a>
+      </div>
+    </div>
+    <img src="your-photo.jpg" alt="Aaron" style="width: 280px; height: 340px; object-fit: cover; border-radius: 8px; flex-shrink: 0;" />
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About me</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        This is where you introduce yourself. Talk about who you are, what you're studying or working on, and what drives you.
+      </p>
+      <p>
+        You can add a second paragraph here about your background, interests, or goals. Keep it conversational and genuine.
+      </p>
+    </div>
+    <div class="about-meta">
+      <div class="meta-item">
+        <p class="meta-label">Currently</p>
+        <p class="meta-value">Your Current Role or Status</p>
+      </div>
+      <div class="meta-item">
+        <p class="meta-label">Education</p>
+        <p class="meta-value">Your University / Programme</p>
+      </div>
+      <div class="meta-item">
+        <p class="meta-label">Location</p>
+        <p class="meta-value">Kuala Lumpur, Malaysia</p>
+      </div>
+      <div class="meta-item">
+        <p class="meta-label">Availability</p>
+        <p class="meta-value">Open to opportunities</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Skills</p>
+  <div class="skills-grid">
+    <div class="skill-cell">
+      <p class="skill-category">Technical</p>
+      <ul class="skill-list">
+        <li>Skill One</li>
+        <li>Skill Two</li>
+        <li>Skill Three</li>
+        <li>Skill Four</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <p class="skill-category">Tools</p>
+      <ul class="skill-list">
+        <li>Tool One</li>
+        <li>Tool Two</li>
+        <li>Tool Three</li>
+        <li>Tool Four</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <p class="skill-category">Soft Skills</p>
+      <ul class="skill-list">
+        <li>Communication</li>
+        <li>Teamwork</li>
+        <li>Problem Solving</li>
+        <li>Leadership</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <p class="skill-category">Languages</p>
+      <ul class="skill-list">
+        <li>English</li>
+        <li>Bahasa Malaysia</li>
+        <li>Other Language</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE / RESUME -->
+<section id="experience">
+  <p class="section-label">Experience</p>
+  <div class="exp-list">
+    <div class="exp-item">
+      <p class="exp-period">2024 — Present</p>
+      <div>
+        <p class="exp-role">Your Role Title</p>
+        <p class="exp-company">Company or Organisation Name</p>
+        <p class="exp-desc">Describe what you did here. Keep it concise — two to three lines is ideal. Focus on what you contributed and what you learned.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <p class="exp-period">2023 — 2024</p>
+      <div>
+        <p class="exp-role">Another Role Title</p>
+        <p class="exp-company">Company or Organisation Name</p>
+        <p class="exp-desc">Another experience entry. Replace these placeholders with your actual work history, internships, or relevant activities.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <p class="exp-period">2022 — 2023</p>
+      <div>
+        <p class="exp-role">Earlier Role or Activity</p>
+        <p class="exp-company">Organisation or Institution</p>
+        <p class="exp-desc">Add as many entries as you need. You can also include relevant coursework, certifications, or volunteer work here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="projects">
+  <p class="section-label">Projects</p>
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div>
+        <p class="project-number">Featured project</p>
+        <h3 class="project-title">Your Featured Project Title</h3>
+      </div>
+      <div>
+        <p class="project-desc">This is your main highlight project. Describe what it is, what problem it solved, and what your role was. Make it compelling enough to grab attention.</p>
+        <div class="project-tags">
+          <span class="tag">Tag One</span>
+          <span class="tag">Tag Two</span>
+          <span class="tag">Tag Three</span>
+        </div>
+        <a href="#" class="project-link">View project →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-number">Project 02</p>
+      <h3 class="project-title">Second Project Title</h3>
+      <p class="project-desc">Brief description of this project. What it does, what you built, and what you learned from it.</p>
+      <div class="project-tags">
+        <span class="tag">Tag One</span>
+        <span class="tag">Tag Two</span>
+      </div>
+      <a href="#" class="project-link">View project →</a>
+    </div>
+
+    <div class="project-card">
+      <p class="project-number">Project 03</p>
+      <h3 class="project-title">Third Project Title</h3>
+      <p class="project-desc">Brief description of this project. Replace all placeholder text with your actual project details.</p>
+      <div class="project-tags">
+        <span class="tag">Tag One</span>
+        <span class="tag">Tag Two</span>
+      </div>
+      <a href="#" class="project-link">View project →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <div class="contact-wrapper">
+    <div>
+      <h2 class="contact-intro">Let's work<br />together.</h2>
+      <p class="contact-sub">Whether it's a project, an opportunity, or just a conversation — feel free to reach out.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:youremail@email.com" class="contact-link-item">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">youremail@email.com</span>
+      </a>
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-link-item">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">linkedin.com/in/yourprofile</span>
+      </a>
+      <a href="https://github.com/yourusername" target="_blank" class="contact-link-item">
+        <span class="contact-link-label">GitHub</span>
+        <span class="contact-link-value">github.com/yourusername</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Aaron. All rights reserved.</p>
+  <p>Built with care.</p>
+</footer>
+
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-item, .project-card, .skill-cell, .about-grid').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+<div id="cursor" style="width:20px;height:20px;border-radius:50%;background:#f7df09;position:fixed;pointer-events:none;z-index:999;opacity:0.7;"></div>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  let mouseX = 0, mouseY = 0;
+  let cursorX = 0, cursorY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX - 5;
+    mouseY = e.clientY - 5;
+  });
+
+  function animateCursor() {
+    cursorX += (mouseX - cursorX) * 0.12;
+    cursorY += (mouseY - cursorY) * 0.12;
+    cursor.style.left = cursorX + 'px';
+    cursor.style.top = cursorY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+
+  animateCursor();
+</script>
+
+
+</body>
+</html>
